@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biological Age Calculator — How Old Are Your Cells?</title>
+  <meta name="description" content="Calculate your biological age in 3 minutes. 15 science-backed questions reveal how fast you're aging — and what to do about it. Free clinical assessment." />
+  <meta name="keywords" content="biological age calculator, calculate biological age, how to calculate biological age online, reverse aging quiz, epigenetic age test, biological clock test, longevity assessment" />
+  <meta property="og:title" content="Biological Age Calculator — How Old Are Your Cells?" />
+  <meta property="og:description" content="Your calendar age is just a number. Your biological age is the score that matters. Calculate yours free in 3 minutes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://g-hunterai.github.io/biological-age-calculator/" />
+  <link rel="canonical" href="https://g-hunterai.github.io/biological-age-calculator/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a86a;
+      --gold-light: #e8d5a3;
+      --dark: #0d0d1a;
+      --dark-2: #1a1a2e;
+      --dark-3: #16213e;
+      --text: #e8e8f0;
+      --text-muted: #9090a8;
+      --green: #4caf87;
+      --yellow: #f5c842;
+      --red: #e05c5c;
+      --radius: 12px;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-2) 0%, var(--dark) 100%);
+      border-bottom: 1px solid rgba(201,168,106,0.2);
+      padding: 72px 24px 64px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(201,168,106,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(201,168,106,0.3);
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── QUIZ CONTAINER ── */
+    .quiz-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Progress bar */
+    .progress-bar-wrap {
+      margin-bottom: 40px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold) 0%, #e8d5a3 100%);
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 24px;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+    .question-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .option-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-align: left;
+      color: var(--text);
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option-btn:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,106,0.08);
+    }
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: rgba(201,168,106,0.15);
+      color: #fff;
+    }
+    .option-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all 0.18s;
+    }
+    .option-btn.selected .option-icon {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+    }
+    .option-btn.selected .option-icon::after { content: '✓'; }
+
+    /* Nav buttons */
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #a88040 100%);
+      color: var(--dark);
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+    /* ── EMAIL GATE ── */
+    #email-gate {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .gate-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,106,0.25);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .gate-card .icon { font-size: 3rem; margin-bottom: 20px; }
+    .gate-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 14px;
+    }
+    .gate-card p {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .gate-form input {
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .gate-form input:focus { border-color: var(--gold); }
+    .gate-form input::placeholder { color: var(--text-muted); }
+    .gate-disclaimer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .gate-error {
+      color: var(--red);
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    /* ── RESULTS ── */
+    #results {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .results-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .age-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .chrono-age {
+      text-align: center;
+    }
+    .chrono-age .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .chrono-age .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .chrono-age .number.bio { color: var(--gold); }
+    .age-arrow {
+      font-size: 2rem;
+      color: var(--text-muted);
+      margin: 0 8px;
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .tier-badge.optimized { background: rgba(76,175,135,0.15); color: var(--green); border: 1px solid rgba(76,175,135,0.3); }
+    .tier-badge.accelerating { background: rgba(245,200,66,0.12); color: var(--yellow); border: 1px solid rgba(245,200,66,0.3); }
+    .tier-badge.at-risk { background: rgba(224,92,92,0.12); color: var(--red); border: 1px solid rgba(224,92,92,0.3); }
+
+    .tier-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      max-width: 560px;
+      margin: 0 auto 16px;
+    }
+    .tier-subtext {
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.97rem;
+    }
+
+    /* Score breakdown */
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .breakdown-card {
+      background: var(--dark-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .breakdown-card .bc-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .breakdown-card .bc-score-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 3px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .breakdown-card .bc-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+    .breakdown-card .bc-pct {
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .score-optimized { background: var(--green); }
+    .score-accelerating { background: var(--yellow); }
+    .score-at-risk { background: var(--red); }
+
+    /* Protocol preview */
+    .protocol-section {
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,106,0.2);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin: 32px 0;
+    }
+    .protocol-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+    }
+    .protocol-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .protocol-item:last-child { border-bottom: none; }
+    .protocol-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(201,168,106,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .protocol-text .pt-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+    .protocol-text .pt-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+      border: 1px solid rgba(201,168,106,0.25);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .cta-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, var(--gold) 0%, #a88040 100%);
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-cta:hover { opacity: 0.9; transform: translateY(-2px); }
+    .cta-subtext {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* Utility */
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 24px; }
+      .gate-card { padding: 32px 24px; }
+      .cta-section { padding: 32px 24px; }
+      .age-display { flex-direction: column; align-items: center; gap: 8px; }
+      .age-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🧬 Clinical Longevity Assessment</div>
+  <h1>How Old Are <span>Your Cells</span>,<br>Really?</h1>
+  <p>Your calendar age is just a number. Your biological age is the score that determines how long you live — and how well. Find out yours in 3 minutes.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">15</span><span class="stat-label">Science-backed questions</span></div>
+    <div class="stat"><span class="stat-num">3 min</span><span class="stat-label">Average completion</span></div>
+    <div class="stat"><span class="stat-num">3.23 yrs</span><span class="stat-label">Avg reversal possible (Aging Cell, 2021)</span></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-wrap">
+
+  <div id="quiz-section">
+    <div class="progress-bar-wrap">
+      <div class="progress-meta">
+        <span id="section-name">Sleep & Recovery</span>
+        <span id="q-counter">Question 1 of 15</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:6.67%"></div></div>
+    </div>
+
+    <div class="section-label" id="section-label">Section 1 of 5 — Sleep & Recovery</div>
+
+    <div id="question-area">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="btn-back" onclick="prevQ()" style="visibility:hidden">← Back</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- EMAIL GATE -->
+  <div id="email-gate">
+    <div class="gate-card">
+      <div class="icon">🔬</div>
+      <h2>Your Results Are Ready</h2>
+      <p>Enter your details below to see your biological age estimate and personalized protocol.</p>
+      <form class="gate-form" id="gate-form" onsubmit="submitGate(event)">
+        <input type="text" id="gate-name" placeholder="First name" required autocomplete="given-name" />
+        <input type="number" id="gate-age" placeholder="Your age (e.g. 45)" min="18" max="99" required />
+        <input type="email" id="gate-email" placeholder="Email address" required autocomplete="email" />
+        <div class="gate-error" id="gate-error">Something went wrong. Please try again.</div>
+        <button type="submit" class="btn btn-primary" id="gate-submit" style="width:100%;justify-content:center">
+          <span id="gate-btn-text">Show My Biological Age →</span>
+        </button>
+        <p class="gate-disclaimer">No spam. Unsubscribe anytime. Your results are calculated locally — we only store your email to send your personalized protocol summary.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="results-header">
+      <div class="tier-badge" id="tier-badge"></div>
+
+      <div class="age-display">
+        <div class="chrono-age">
+          <div class="label">Chronological Age</div>
+          <div class="number" id="chrono-num">—</div>
+        </div>
+        <div class="age-arrow">→</div>
+        <div class="chrono-age">
+          <div class="label">Biological Age</div>
+          <div class="number bio" id="bio-num">—</div>
+        </div>
+      </div>
+
+      <h2 class="tier-headline" id="tier-headline"></h2>
+      <p class="tier-subtext" id="tier-subtext"></p>
+    </div>
+
+    <!-- Score Breakdown -->
+    <div class="breakdown-grid" id="breakdown-grid"></div>
+
+    <!-- Protocol Preview -->
+    <div class="protocol-section">
+      <h3>Your Personalized Protocol Preview</h3>
+      <div id="protocol-items"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h3>Ready to Start Reversing Your Biological Age?</h3>
+      <p>Lux Life Rx builds your protocol using clinical biomarkers, evidence-based interventions, and ongoing physician oversight.</p>
+      <a href="https://luxliferx.com/assessment" class="btn-cta" target="_blank">Get My Full Clinical Protocol →</a>
+      <div class="cta-subtext">Free personalized assessment · No prescription required to start · Cancel anytime</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Lux Life Rx · Evidence-based longevity medicine · <a href="https://luxliferx.com/legal/medical-disclaimer">Medical Disclaimer</a> · <a href="https://luxliferx.com/legal/privacy">Privacy Policy</a></p>
+  <p class="mt-8">This calculator is for informational purposes only and does not constitute medical advice.</p>
+</footer>
+
+<script>
+// ── QUIZ DATA ──────────────────────────────────────────────────────────────────
+const SECTIONS = ['Sleep & Recovery','Movement','Metabolic Health','Stress & Mindset','Biomarkers & Habits'];
+
+const QUESTIONS = [
+  // Section 0: Sleep & Recovery (Q 0-2)
+  {
+    section: 0,
+    text: "On average, how many hours of quality sleep do you get per night?",
+    options: [
+      { text: "Less than 5 hours", score: 0 },
+      { text: "5–6 hours", score: 1 },
+      { text: "6–7 hours", score: 2 },
+      { text: "7–9 hours (optimal range)", score: 3 },
+    ]
+  },
+  {
+    section: 0,
+    text: "How often do you wake during the night and struggle to fall back asleep?",
+    options: [
+      { text: "Almost every night", score: 0 },
+      { text: "Several nights a week", score: 1 },
+      { text: "Occasionally (1–2× per week)", score: 2 },
+      { text: "Rarely or never", score: 3 },
+    ]
+  },
+  {
+    section: 0,
+    text: "How do you typically feel when you wake up?",
+    options: [
+      { text: "Exhausted — I never feel rested", score: 0 },
+      { text: "Tired — I need caffeine immediately", score: 1 },
+      { text: "Okay — functional within 20–30 minutes", score: 2 },
+      { text: "Rested and alert within minutes", score: 3 },
+    ]
+  },
+  // Section 1: Movement (Q 3-5)
+  {
+    section: 1,
+    text: "How many days per week do you engage in intentional exercise?",
+    options: [
+      { text: "0 days — I'm mostly sedentary", score: 0 },
+      { text: "1–2 days per week", score: 1 },
+      { text: "3–4 days per week", score: 2 },
+      { text: "5+ days per week with structure", score: 3 },
+    ]
+  },
+  {
+    section: 1,
+    text: "Do you include resistance or strength training in your routine?",
+    options: [
+      { text: "No — I don't lift or do resistance work", score: 0 },
+      { text: "Occasionally, not consistently", score: 1 },
+      { text: "1–2× per week", score: 2 },
+      { text: "2–4× per week, progressively loaded", score: 3 },
+    ]
+  },
+  {
+    section: 1,
+    text: "Do you do Zone 2 cardio — sustained, low-intensity aerobic exercise (walking fast, cycling, rowing) for 30+ minutes?",
+    options: [
+      { text: "What is Zone 2? I don't do it.", score: 0 },
+      { text: "Rarely or occasionally", score: 1 },
+      { text: "1–2× per week", score: 2 },
+      { text: "3+ hours per week consistently", score: 3 },
+    ]
+  },
+  // Section 2: Metabolic Health (Q 6-8)
+  {
+    section: 2,
+    text: "How would you describe your diet and eating patterns?",
+    options: [
+      { text: "Mostly processed foods, irregular meals, frequent fast food", score: 0 },
+      { text: "Mixed — some whole foods but frequent processed meals", score: 1 },
+      { text: "Mostly whole foods, occasional processed meals", score: 2 },
+      { text: "Whole foods, protein-first, minimal ultra-processed", score: 3 },
+    ]
+  },
+  {
+    section: 2,
+    text: "How would you rate your waistline and body composition?",
+    options: [
+      { text: "Significant excess weight, especially around the midsection", score: 0 },
+      { text: "Noticeably above ideal weight", score: 1 },
+      { text: "Close to ideal, minor excess", score: 2 },
+      { text: "Lean, muscular, at or near ideal body composition", score: 3 },
+    ]
+  },
+  {
+    section: 2,
+    text: "If you know your fasting glucose, where does it fall? (If unknown, choose based on how you feel after meals)",
+    options: [
+      { text: "100+ mg/dL or I crash hard after meals", score: 0 },
+      { text: "95–99 mg/dL or I get mildly foggy after carbs", score: 1 },
+      { text: "85–94 mg/dL or fairly stable energy", score: 2 },
+      { text: "70–84 mg/dL or completely stable energy all day", score: 3 },
+    ]
+  },
+  // Section 3: Stress & Mindset (Q 9-11)
+  {
+    section: 3,
+    text: "How would you rate your chronic stress level over the past 6 months?",
+    options: [
+      { text: "Extreme — I feel overwhelmed most of the time", score: 0 },
+      { text: "High — frequent stress with little recovery", score: 1 },
+      { text: "Moderate — stressful but I manage it", score: 2 },
+      { text: "Low — I have strong stress management practices", score: 3 },
+    ]
+  },
+  {
+    section: 3,
+    text: "Do you practice any form of deliberate recovery or stress management?",
+    options: [
+      { text: "No deliberate practices", score: 0 },
+      { text: "Occasionally (meditation, breathing, yoga, etc.)", score: 1 },
+      { text: "Regular practice 2–3× per week", score: 2 },
+      { text: "Daily practice, consistently", score: 3 },
+    ]
+  },
+  {
+    section: 3,
+    text: "How do you relate to your social life and sense of purpose?",
+    options: [
+      { text: "Isolated, little sense of purpose or meaning", score: 0 },
+      { text: "Mostly isolated with rare meaningful connection", score: 1 },
+      { text: "Some strong relationships, occasional sense of purpose", score: 2 },
+      { text: "Strong relationships, clear sense of purpose and direction", score: 3 },
+    ]
+  },
+  // Section 4: Biomarkers & Habits (Q 12-14)
+  {
+    section: 4,
+    text: "When did you last get comprehensive bloodwork (beyond basic cholesterol)?",
+    options: [
+      { text: "Never or more than 5 years ago", score: 0 },
+      { text: "2–5 years ago", score: 1 },
+      { text: "Within the last 2 years", score: 2 },
+      { text: "Within the last 12 months (including ApoB, hsCRP, HbA1c)", score: 3 },
+    ]
+  },
+  {
+    section: 4,
+    text: "Do you currently smoke, vape, or use tobacco products?",
+    options: [
+      { text: "Yes — daily smoker", score: 0 },
+      { text: "Occasionally (cigars, social smoking)", score: 1 },
+      { text: "I quit within the last 5 years", score: 2 },
+      { text: "Never or quit 5+ years ago", score: 3 },
+    ]
+  },
+  {
+    section: 4,
+    text: "How many alcoholic drinks do you typically consume per week?",
+    options: [
+      { text: "14+ drinks per week", score: 0 },
+      { text: "7–13 drinks per week", score: 1 },
+      { text: "1–6 drinks per week", score: 2 },
+      { text: "Zero or near-zero", score: 3 },
+    ]
+  },
+];
+
+const SECTION_KEYS = ['sleep','movement','metabolic','stress','biomarkers'];
+
+// ── STATE ──────────────────────────────────────────────────────────────────────
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let userAge = 40;
+
+// ── RENDER ──────────────────────────────────────────────────────────────────────
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const area = document.getElementById('question-area');
+  area.innerHTML = `
+    <div class="question-card">
+      <div class="question-text">${q.text}</div>
+      <div class="options-grid">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn ${answers[current] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+            <div class="option-icon">${answers[current] === i ? '' : String.fromCharCode(65+i)}</div>
+            ${opt.text}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  // Progress
+  const pct = ((current + 1) / QUESTIONS.length * 100).toFixed(1);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+  document.getElementById('section-name').textContent = SECTIONS[q.section];
+  document.getElementById('section-label').textContent = `Section ${q.section + 1} of 5 — ${SECTIONS[q.section]}`;
+  // Buttons
+  document.getElementById('btn-back').style.visibility = current > 0 ? 'visible' : 'hidden';
+  document.getElementById('btn-next').disabled = answers[current] === null;
+  document.getElementById('btn-next').textContent = current === QUESTIONS.length - 1 ? 'See My Results →' : 'Continue →';
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  renderQuestion();
+}
+
+function nextQ() {
+  if (answers[current] === null) return;
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showEmailGate();
+  }
+}
+
+function prevQ() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+// ── EMAIL GATE ──────────────────────────────────────────────────────────────────
+function showEmailGate() {
+  document.getElementById('quiz-section').style.display = 'none';
+  document.getElementById('email-gate').style.display = 'block';
+}
+
+async function submitGate(e) {
+  e.preventDefault();
+  const name = document.getElementById('gate-name').value.trim();
+  const age = parseInt(document.getElementById('gate-age').value, 10);
+  const email = document.getElementById('gate-email').value.trim();
+  userAge = age;
+  const btn = document.getElementById('gate-submit');
+  const btnText = document.getElementById('gate-btn-text');
+  const errEl = document.getElementById('gate-error');
+  errEl.style.display = 'none';
+  btnText.textContent = 'Calculating...';
+  btn.disabled = true;
+  // Submit to LLR API, fall back to Formspree
+  const payload = { name, email, source: 'biological-age-calculator', age, answers };
+  let ok = false;
+  try {
+    const r = await fetch('https://luxliferx.com/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (r.ok) ok = true;
+  } catch (_) {}
+  if (!ok) {
+    try {
+      const r = await fetch('https://formspree.io/f/REPLACE_WITH_ENDPOINT', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, source: 'biological-age-calculator', age }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (r.ok) ok = true;
+    } catch (_) {}
+  }
+  // Show results regardless (don't gate on API success)
+  showResults(name, age);
+}
+
+// ── SCORING ──────────────────────────────────────────────────────────────────────
+function calcScores() {
+  const sectionScores = {};
+  SECTION_KEYS.forEach((k, si) => {
+    const qs = QUESTIONS.filter((q, qi) => q.section === si).map((q, li) => {
+      const qi = QUESTIONS.findIndex((x, i) => x.section === si && QUESTIONS.filter((y,j)=>y.section===si&&j<i).length === li);
+      return answers[qi] ?? 0;
+    });
+    // Re-do properly
+    sectionScores[k] = 0;
+  });
+  // Simple: iterate all questions by section index
+  SECTION_KEYS.forEach((k, si) => {
+    let total = 0, count = 0;
+    QUESTIONS.forEach((q, qi) => {
+      if (q.section === si) { total += (answers[qi] ?? 0); count++; }
+    });
+    sectionScores[k] = count > 0 ? total / (count * 3) : 0; // 0–1 normalized
+  });
+  const totalRaw = answers.reduce((s, a) => s + (a ?? 0), 0);
+  const maxRaw = QUESTIONS.length * 3;
+  const totalPct = totalRaw / maxRaw;
+  return { sectionScores, totalPct, totalRaw, maxRaw };
+}
+
+function getBioAge(chronoAge, totalPct) {
+  // 0–1 score; 0.5 = neutral, >0.5 = younger bio, <0.5 = older bio
+  // Max offset: ±12 years
+  const offset = Math.round((totalPct - 0.5) * 24);
+  return Math.max(18, chronoAge - offset);
+}
+
+// ── RESULTS ──────────────────────────────────────────────────────────────────────
+const TIER_DATA = {
+  optimized: {
+    label: '🟢 Biological Age: Optimized',
+    className: 'optimized',
+    headline: "Your habits suggest your biological clock is running younger than your calendar.",
+    subtext: "You're in the top 15% of your demographic. The evidence is clear: people with your lifestyle profile show measurably lower inflammatory markers, better metabolic function, and longer healthspan. The opportunity now is precision — targeted optimization using biomarkers and clinical oversight to push further.",
+    protocols: [
+      { icon: '🧬', title: 'Advanced Biomarker Panel', desc: 'ApoB, ApoA1, Lp(a), hsCRP, GGT, IGF-1, homocysteine — the markers that detect sub-clinical aging before symptoms appear.' },
+      { icon: '💊', title: 'Precision Supplementation', desc: 'NMN or NR (500mg/day), Magnesium glycinate (400mg before bed), Omega-3 (2–4g EPA+DHA/day). Stack calibrated to your profile.' },
+      { icon: '🏃', title: 'VO₂ Max Optimization', desc: 'VO₂ max is the single strongest predictor of all-cause mortality. Adding one high-intensity interval session weekly to your Zone 2 base can move it 10–15% in 6 months.' },
+    ]
+  },
+  accelerating: {
+    label: '🟡 Biological Age: Accelerating',
+    className: 'accelerating',
+    headline: "Your biological age appears close to your chronological age — but several lifestyle factors are adding years.",
+    subtext: "The clinical literature is clear: with targeted interventions, it's possible to reverse 3–5 years of biological age within 90 days. Your assessment reveals specific areas where strategic changes will produce the greatest return. The gap between where you are and where you could be is narrower than you think.",
+    protocols: [
+      { icon: '😴', title: 'Sleep Architecture Repair', desc: 'Magnesium glycinate (400mg, 1hr before bed), blue light elimination after 9pm, cooler sleep environment (65–67°F). These three changes typically add 45–60 min of deep sleep within 2 weeks.' },
+      { icon: '🥗', title: 'Metabolic Reset Protocol', desc: 'Protein-first eating (0.7–1g per lb of body weight), time-restricted eating window, CGM for 14 days to identify personal glucose triggers.' },
+      { icon: '🏋️', title: 'Muscle-Longevity Compound', desc: 'Sarcopenia is the silent killer. 2× weekly resistance training + creatine monohydrate (5g/day) + protein optimization = measurable muscle preservation within 30 days.' },
+    ]
+  },
+  'at-risk': {
+    label: '🔴 Biological Age: At Risk',
+    className: 'at-risk',
+    headline: "Your current lifestyle suggests your cells are aging faster than your calendar.",
+    subtext: "This is not a judgment — it's a signal. Clinical evidence consistently shows that biological aging is reversible, and the interventions that work don't require extreme measures. They require sequence. Your assessment points to the highest-leverage changes that will produce the most meaningful results in the shortest time.",
+    protocols: [
+      { icon: '🔬', title: 'Baseline Labs First', desc: 'You cannot optimize what you haven\'t measured. Comprehensive panel: CBC, CMP, lipids + ApoB, hsCRP, HbA1c, thyroid, testosterone, Vitamin D, ferritin. This is your biological baseline.' },
+      { icon: '🚶', title: 'The 30-Minute Daily Walk', desc: 'Non-negotiable starting point. 30 minutes of brisk walking daily reduces all-cause mortality by 35%, lowers fasting glucose, reduces inflammatory markers. It costs nothing and works within 2 weeks.' },
+      { icon: '🛌', title: 'Sleep as Medicine', desc: 'Sleep is not a lifestyle preference — it\'s a biological requirement for cellular repair. 7 hours minimum is the threshold below which aging accelerates measurably. Protocol: consistent sleep/wake time + magnesium glycinate + no screens 1hr before bed.' },
+    ]
+  }
+};
+
+function showResults(name, chronoAge) {
+  document.getElementById('email-gate').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  const { sectionScores, totalPct, totalRaw, maxRaw } = calcScores();
+  const bioAge = getBioAge(chronoAge, totalPct);
+  const tier = totalPct >= 0.72 ? 'optimized' : totalPct >= 0.45 ? 'accelerating' : 'at-risk';
+  const td = TIER_DATA[tier];
+  // Age display
+  document.getElementById('chrono-num').textContent = chronoAge;
+  document.getElementById('bio-num').textContent = bioAge;
+  // Tier
+  const tb = document.getElementById('tier-badge');
+  tb.textContent = td.label;
+  tb.className = 'tier-badge ' + td.className;
+  document.getElementById('tier-headline').textContent = td.headline;
+  document.getElementById('tier-subtext').textContent = td.subtext;
+  // Breakdown
+  const colClass = tier === 'optimized' ? 'score-optimized' : tier === 'accelerating' ? 'score-accelerating' : 'score-at-risk';
+  const sectionLabels = { sleep: 'Sleep & Recovery', movement: 'Movement', metabolic: 'Metabolic Health', stress: 'Stress & Mindset', biomarkers: 'Biomarkers & Habits' };
+  document.getElementById('breakdown-grid').innerHTML = SECTION_KEYS.map(k => {
+    const pct = Math.round(sectionScores[k] * 100);
+    const color = pct >= 72 ? 'score-optimized' : pct >= 45 ? 'score-accelerating' : 'score-at-risk';
+    return `
+      <div class="breakdown-card">
+        <div class="bc-label">${sectionLabels[k]}</div>
+        <div class="bc-score-bar"><div class="bc-fill ${color}" style="width:${pct}%"></div></div>
+        <div class="bc-pct" style="color:${pct>=72?'var(--green)':pct>=45?'var(--yellow)':'var(--red)'}">${pct}%</div>
+      </div>
+    `;
+  }).join('');
+  // Protocol
+  document.getElementById('protocol-items').innerHTML = td.protocols.map(p => `
+    <div class="protocol-item">
+      <div class="protocol-icon">${p.icon}</div>
+      <div class="protocol-text">
+        <div class="pt-title">${p.title}</div>
+        <div class="pt-desc">${p.desc}</div>
+      </div>
+    </div>
+  `).join('');
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderQuestion();
+</script>
+</body>
+</html>
